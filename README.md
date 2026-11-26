@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-light.svg" width="100%" alt="Ethan · AI 产品经理、工具开发与技术写作">
+  <img src="./assets/header-light.svg" width="100%" alt="Ethan · AI 产品经理，关注 Agent 工作台、互动影像与语音交互">
 </picture>
 
 <br>
@@ -27,8 +27,8 @@
 <p><code>语音交互</code> <code>AI 访谈</code> <code>家庭回忆录</code></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Ethan3114/openfmv-workbench"><img src="./assets/project-covers/sceneturn.jpg" width="100%" alt="SceneTurn 互动影像创作平台｜那扇门，敢不敢推开？这次，观众说了算。" /></a>
-<p><strong><a href="https://github.com/Ethan3114/openfmv-workbench">SceneTurn 互动影像创作平台</a></strong><br />
+<a href="https://github.com/Ethan3114/SceneTurn"><img src="./assets/project-covers/sceneturn.jpg" width="100%" alt="SceneTurn 互动影像创作平台｜那扇门，敢不敢推开？这次，观众说了算。" /></a>
+<p><strong><a href="https://github.com/Ethan3114/SceneTurn">SceneTurn 互动影像创作平台</a></strong><br />
 创作者可以把每个选择做成一条真正能玩的剧情分支，在同一个工作台做完影像、试玩和发布。</p>
 <p><code>AI 视频生成</code> <code>分支叙事</code> <code>互动影像游戏</code></p>
 </td>
@@ -64,61 +64,25 @@
 </tr>
 </table>
 
-<details>
-<summary>📂 更多项目与开源 Fork</summary>
-
-<br>
-
-| 项目 | 内容 | 类型 / 来源 |
-| --- | --- | --- |
-| [JS.github.io](https://github.com/Ethan3114/JS.github.io) | 个人网站模板，支持深浅主题、响应式布局、背景动画与社交链接。 | HTML · CSS · JavaScript |
-| [dify-plugins](https://github.com/Ethan3114/dify-plugins) | Dify Marketplace 插件集合与开发示例。 | Fork 自 [langgenius/dify-plugins](https://github.com/langgenius/dify-plugins) |
-| [wcdb-key-tool](https://github.com/Ethan3114/wcdb-key-tool) | 用于本人设备和账号的微信 WCDB / SQLCipher 数据库密钥提取工具。 | Fork 自 [TANGandXUE/wcdb-key-tool](https://github.com/TANGandXUE/wcdb-key-tool) |
-
-</details>
-
 [查看全部公开仓库 ↗](https://github.com/Ethan3114?tab=repositories)
 
 ---
 
 ## 关于我
 
-### 把想法做成可以使用的工具
+我是**耿江山 Ethan**，AI 产品经理。我把想弄清楚的产品问题做成能试用的原型，也写下我对这些工具怎么被使用的观察。
 
-你好，我是 **Ethan**，一名喜欢动手做产品的 **AI 产品经理**。我关注 AI 如何融入具体的工作与生活场景，让整理资料、处理数据和表达想法变得更方便。
+### Agent 工作台与协作
 
-从知识库应用到 Dify 插件、Codex Skills，我习惯把想法做成可以体验的作品，在实际使用中检验产品价值。工作之外，我喜欢摄影，也在公众号 **「江上算峰」** 记录技术探索与自己的思考。
+我在[个人会话工作台](https://github.com/Ethan3114/conversation-workbench)里把讨论整理成需求简报和文章初稿。我也在研究多人共用一个 Agent 时，会话归谁、任务怎么交接。
 
-`AI 产品经理` `AI 应用` `Dify` `Codex Skills` `知识库` `数据处理` `交互设计` `摄影` `写作`
+### AI 影像与互动叙事
 
----
+我在 [SceneTurn](https://github.com/Ethan3114/SceneTurn) 编排可以试玩的分支剧情，也在[无限画布](https://github.com/Ethan3114/infinite-canvas)里把图像、分镜和视频接起来。
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### 语音交互与家庭记忆
 
-### 🛠️ 技能与实践
-
-- **AI 工具：** Dify 插件、Codex Skills、模型 API 接入。
-- **数据处理：** Python、JSON、SQLite、数据规范化与指标核对。
-- **网页开发：** TypeScript、JavaScript、React、HTML、CSS。
-- **实时 3D：** Three.js、GLSL、粒子效果与滚动交互。
-- **工程验证：** pytest、Playwright、GitHub Actions、GitHub Pages。
-
-</td>
-<td width="50%" valign="top">
-
-### 🔭 关注方向
-
-- **AI 应用与自动化：** 将模型能力连接到具体工具和使用场景。
-- **知识管理：** 文档导入、知识检索、多知识库对话与流式生成。
-- **本地数据：** 健康数据核对、微信会话导出与可搜索记录。
-- **交互表达：** 通过网页、实时 3D 和摄影呈现想法。
-- **文字记录：** 在公众号「江上算峰」分享文章。
-
-</td>
-</tr>
-</table>
+我在[忆谈](https://github.com/Ethan3114/yitan)里做语音访谈，让长辈按自己的节奏讲往事。家人既能听到原声，也能翻阅整理好的回忆录。
 
 ---
 
@@ -126,34 +90,23 @@
 
 [江上算峰 · 人人都是产品经理 ↗](https://www.woshipm.com/u/1690339)
 
-[入选热门文章月榜 ↗](https://www.woshipm.com/hot-post)
+<a href="https://www.woshipm.com/ai/6490314.html"><img src="./assets/writing/openclaw-agent-collaboration.jpg" width="100%" alt="龙虾突然撕掉单人标签，整个科技圈的Agent可能都要换一种活法｜Agent 协作 · 2026.11.07 · 入选热门文章月榜" /></a>
 
-**[龙虾突然撕掉单人标签，整个科技圈的Agent可能都要换一种活法 ↗](https://www.woshipm.com/ai/6490314.html)**
+两个人同时操作一个 Agent，会话归谁，任务怎么排队？从 OpenClaw 的多人协作演示说起。 [查看月榜 ↗](https://www.woshipm.com/hot-post)
 
-拆解 OpenClaw 的多人协作演示，看看会话归属和共享队列如何支撑多个人操作同一个 Agent。
+<p><sub>AI 漫剧 · 2026.11.24</sub><br />
+<strong><a href="https://www.woshipm.com/ai/6498581.html">旧平台长不出新生态，漫剧正在等它的滴滴时刻 ↗</a></strong></p>
 
-`2026-11-07` · `1,965 次浏览` · 日榜、周榜曾居前列（作者记录）
+<p><sub>个人 Agent · 2026.11.05</sub><br />
+<strong><a href="https://www.woshipm.com/ai/6489415.html">字节：翻译翻译，什么叫 Personal Agent？ ↗</a></strong></p>
 
-- [旧平台长不出新生态，漫剧正在等它的滴滴时刻 ↗](https://www.woshipm.com/ai/6498581.html) · `2026-11-24` · `126 次浏览`
-- [字节：翻译翻译，什么叫 Personal Agent？ ↗](https://www.woshipm.com/ai/6489415.html) · `2026-11-05` · `760 次浏览`
-- [苹果的中国 AI 困局：谈了一圈，为什么是千问？ ↗](https://www.woshipm.com/ai/6488857.html) · `2026-11-04` · `565 次浏览`
-
-阅读量取自作者页，记录于 2026-11-25。
-
-[微信公众号「江上算峰」 ↗](https://mp.weixin.qq.com/s/zZCeGf7aB5wbZ-nsRjBqzA)
+<p><sub>AI 产品 · 2026.11.04</sub><br />
+<strong><a href="https://www.woshipm.com/ai/6488857.html">苹果的中国 AI 困局：谈了一圈，为什么是千问？ ↗</a></strong></p>
 
 ---
 
 ## 交流
 
-欢迎通过项目的 Issues 交流使用体验、技术问题与改进想法。
+欢迎通过项目 Issues 交流使用体验、技术问题和改进想法。
 
-[个人网站 ↗](https://ethan3114.github.io/personal-site/) · [GitHub ↗](https://github.com/Ethan3114)
-
----
-
-<div align="center">
-
-<sub>保持好奇 · 动手创造 · 记录发现</sub>
-
-</div>
+[个人网站 ↗](https://ethan3114.github.io/personal-site/) · [全部仓库 ↗](https://github.com/Ethan3114?tab=repositories)
