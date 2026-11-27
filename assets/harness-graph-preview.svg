@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="468" viewBox="0 0 1184 468" role="img" aria-labelledby="title description">
+  <title id="title">耿江山 Ethan · Agent Harness 关系图</title>
+  <desc id="description">左侧是 Ethan 的介绍。右侧模型居中，指令、工具和记忆构成第一圈，17 个课程条目按关联围在外围。活动路径按顺序展示组装输入、请求工具、授权执行、写回结果与验收目标。s15 为总装。</desc>
+  <defs>
+    <style>
+      svg {
+        --cycle: 17s;
+        --background: #080808;
+        --structure: #363636;
+        --muted: #a3a3a3;
+        --white: #f5f5f5;
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+      .rule { stroke: var(--structure); stroke-width: 1; }
+      .wire, .trace { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire { stroke: var(--structure); stroke-width: 1; }
+      .wire.trunk { stroke: var(--muted); stroke-width: 1.3; opacity: .58; }
+      .wire.support { stroke-dasharray: 2 5; }
+      .satellite .dot { fill: var(--muted); stroke: var(--background); stroke-width: 2; }
+      .satellite .focus { fill: none; stroke: var(--white); stroke-width: 1; opacity: 0; }
+      .satellite .label { fill: var(--white); font-size: 12px; paint-order: stroke; stroke: var(--background); stroke-width: 2.5px; stroke-linejoin: round; }
+      .satellite .key { fill: var(--muted); font-size: 9px; }
+      .hub .axis { fill: var(--white); font-size: 16px; font-weight: 650; paint-order: stroke; stroke: var(--background); stroke-width: 3; stroke-linejoin: round; }
+      .hub .hubring { fill: var(--background); stroke: var(--muted); stroke-width: 1.1; }
+      .hub .hubdot { fill: var(--white); }
+      .hub .hubtext { fill: var(--muted); font-size: 8.5px; letter-spacing: .105em; }
+      .model-title { fill: var(--white); font-size: 18px; font-weight: 680; }
+      .model-caption { fill: var(--white); font-size: 8px; letter-spacing: .16em; }
+      .trace { stroke: var(--white); stroke-width: 2.05; stroke-dasharray: .105 1; opacity: 0; }
+      .step, .rest { opacity: 0; }
+      .step .operation { fill: var(--white); font-size: 12.5px; font-weight: 650; }
+      .step .event { fill: var(--muted); font-size: 11px; }
+      .step .step-number { fill: var(--white); font-size: 10px; letter-spacing: .06em; }
+      .trace.prepare { animation: move-prepare var(--cycle) linear infinite; }
+      .trace.request { animation: move-request var(--cycle) linear infinite; }
+      .trace.execute { animation: move-execute var(--cycle) linear infinite; }
+      .trace.result { animation: move-result var(--cycle) linear infinite; }
+      .trace.review { animation: move-review var(--cycle) linear infinite; }
+      .prepare .focus, .step.prepare { animation: show-prepare var(--cycle) ease infinite; }
+      .request .focus, .step.request { animation: show-request var(--cycle) ease infinite; }
+      .execute .focus, .step.execute { animation: show-execute var(--cycle) ease infinite; }
+      .result .focus, .step.result { animation: show-result var(--cycle) ease infinite; }
+      .review .focus, .step.review { animation: show-review var(--cycle) ease infinite; }
+
+      @keyframes move-prepare {
+        0%, 2% { opacity: 0; stroke-dashoffset: .105; }
+        5% { opacity: .96; }
+        17% { opacity: .96; stroke-dashoffset: -1; }
+        20%, 100% { opacity: 0; stroke-dashoffset: -1; }
+      }
+      @keyframes move-request {
+        0%, 20% { opacity: 0; stroke-dashoffset: .105; }
+        23% { opacity: .96; }
+        34% { opacity: .96; stroke-dashoffset: -1; }
+        37%, 100% { opacity: 0; stroke-dashoffset: -1; }
+      }
+      @keyframes move-execute {
+        0%, 38% { opacity: 0; stroke-dashoffset: .105; }
+        41% { opacity: .96; }
+        52% { opacity: .96; stroke-dashoffset: -1; }
+        55%, 100% { opacity: 0; stroke-dashoffset: -1; }
+      }
+      @keyframes move-result {
+        0%, 56% { opacity: 0; stroke-dashoffset: .105; }
+        59% { opacity: .96; }
+        70% { opacity: .96; stroke-dashoffset: -1; }
+        73%, 100% { opacity: 0; stroke-dashoffset: -1; }
+      }
+      @keyframes move-review {
+        0%, 74% { opacity: 0; stroke-dashoffset: .105; }
+        77% { opacity: .96; }
+        86% { opacity: .96; stroke-dashoffset: -1; }
+        89%, 100% { opacity: 0; stroke-dashoffset: -1; }
+      }
+      @keyframes show-prepare { 0%, 21%, 100% { opacity: 0; } 2%, 18% { opacity: 1; } }
+      @keyframes show-request { 0%, 20%, 39%, 100% { opacity: 0; } 22%, 36% { opacity: 1; } }
+      @keyframes show-execute { 0%, 38%, 57%, 100% { opacity: 0; } 40%, 54% { opacity: 1; } }
+      @keyframes show-result { 0%, 56%, 75%, 100% { opacity: 0; } 58%, 72% { opacity: 1; } }
+      @keyframes show-review { 0%, 74%, 100% { opacity: 0; } 76%, 96% { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .trace, .satellite .focus, .step { animation: none !important; display: none; }
+        .rest { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x=".6" y=".6" width="1182.8" height="466.8" rx="18" fill="var(--background)" stroke="var(--structure)"/>
+  <path class="rule" d="M326 36v396"/>
+
+  <g id="profile">
+    <text x="42" y="139" fill="var(--muted)" font-size="13" letter-spacing=".09em">AI 产品经理</text>
+    <text x="38" y="216" fill="var(--white)" font-size="76" font-weight="685" letter-spacing="-5">Ethan</text>
+    <text x="43" y="256" fill="var(--white)" font-size="25" font-weight="520" letter-spacing="3">耿江山</text>
+    <text x="43" y="307" fill="var(--muted)" font-size="14">把想弄清楚的产品问题，</text>
+    <text x="43" y="329" fill="var(--muted)" font-size="14">做成可以试用的原型。</text>
+    <path d="M44 352h23" stroke="var(--muted)"/>
+    <text x="43" y="378" fill="var(--white)" font-size="13">Agent 工作台 · 互动影像 · 语音交互</text>
+  </g>
+
+  <text x="355" y="38" class="mono" fill="var(--white)" font-size="14.5" font-weight="600" letter-spacing=".13em">AGENT HARNESS</text>
+  <text x="1145" y="37" text-anchor="end" fill="var(--muted)" font-size="11">16 个组件 · 1 章总装</text>
+
+  <g transform="translate(337 46)" id="network">
+    <!-- 实线是主要连接，虚线表示共享运行机制。 -->
+    <g aria-hidden="true">
+      <path class="wire trunk" d="M391 93Q370 136 402 184"/>
+      <path class="wire trunk" d="M236 175C300 180 349 184 402 184"/>
+      <path class="wire trunk" d="M402 184C465 170 498 174 555 187"/>
+      <path class="wire" d="M237 63Q308 58 391 93M339 28Q376 51 391 93"/>
+      <path class="wire" d="M109 112Q186 109 236 175M132 169C170 164 206 166 236 175M103 224Q164 219 236 175"/>
+      <path class="wire" d="M555 187Q570 161 584 105M555 187C603 174 627 144 673 127M555 187C610 190 674 182 716 185M555 187Q608 213 658 239M555 187Q629 245 610 302"/>
+      <path class="wire support" d="M584 105Q625 93 673 127M673 127Q702 143 716 185"/>
+      <path class="wire trunk" d="M402 184Q388 235 415 278"/>
+      <path class="wire support" d="M402 184Q489 133 521 62M217 256Q309 238 415 278M80 286Q219 281 415 278M195 327Q280 351 415 278M291 303Q361 303 415 278M415 278Q426 315 422 341M422 341Q518 347 610 302"/>
+    </g>
+
+    <g aria-hidden="true">
+      <path class="trace prepare instructions" pathLength="1" d="M339 28Q376 51 391 93Q370 136 402 184"/>
+      <path class="trace prepare memory" pathLength="1" d="M132 169C170 164 206 166 236 175C300 180 349 184 402 184"/>
+      <path class="trace request tools" pathLength="1" d="M415 278Q388 235 402 184C465 170 498 174 555 187C603 174 627 144 673 127"/>
+      <path class="trace execute tools" pathLength="1" d="M673 127Q625 93 584 105Q570 161 555 187C610 190 674 182 716 185"/>
+      <path class="trace result memory" pathLength="1" d="M716 185Q702 143 673 127C627 144 603 174 555 187C498 174 465 170 402 184C349 184 300 180 236 175"/>
+      <path class="trace review instructions" pathLength="1" d="M402 184Q489 133 521 62"/>
+    </g>
+
+    <g id="s05" class="satellite instructions" transform="translate(237 63)">
+      <circle class="dot" r="4.5"/><text class="label" x="11" y="4"><tspan class="key mono">s05</tspan> 待办规划</text>
+    </g>
+    <g id="s07" class="satellite instructions prepare" transform="translate(339 28)">
+      <circle class="focus" r="9"/><circle class="dot" r="5.3"/><text class="label" x="12" y="4"><tspan class="key mono">s07</tspan> 技能加载</text>
+    </g>
+    <g id="s17" class="satellite instructions review" transform="translate(521 62)">
+      <circle class="focus" r="9.5"/><circle class="dot" r="5.3"/><text class="label" x="12" y="4"><tspan class="key mono">s17</tspan> 目标循环</text>
+    </g>
+
+    <g id="s08" class="satellite memory" transform="translate(109 112)">
+      <circle class="dot" r="4.4"/><text class="label" x="11" y="4"><tspan class="key mono">s08</tspan> 上下文压缩</text>
+    </g>
+    <g id="s09" class="satellite memory prepare" transform="translate(132 169)">
+      <circle class="focus" r="9"/><circle class="dot" r="5.2"/><text class="label" x="-11" y="4" text-anchor="end"><tspan class="key mono">s09</tspan> 记忆系统</text>
+    </g>
+    <g id="s10" class="satellite memory" transform="translate(103 224)">
+      <circle class="dot" r="4.7"/><text class="label" x="11" y="4"><tspan class="key mono">s10</tspan> 任务系统</text>
+    </g>
+
+    <g id="s03" class="satellite tools execute" transform="translate(584 105)">
+      <circle class="focus" r="9"/><circle class="dot" r="5.1"/><text class="label" x="11" y="4"><tspan class="key mono">s03</tspan> 权限检查</text>
+    </g>
+    <g id="s04" class="satellite tools request" transform="translate(673 127)">
+      <circle class="focus" r="9"/><circle class="dot" r="5.1"/><text class="label" x="11" y="4"><tspan class="key mono">s04</tspan> 钩子系统</text>
+    </g>
+    <g id="s02" class="satellite tools execute" transform="translate(716 185)">
+      <circle class="focus" r="9"/><circle class="dot" r="5.2"/><text class="label" x="12" y="4"><tspan class="key mono">s02</tspan> 工具调用</text>
+    </g>
+    <g id="s14" class="satellite tools" transform="translate(658 239)">
+      <circle class="dot" r="4.5"/><text class="label" x="11" y="4"><tspan class="key mono">s14</tspan> MCP 插件</text>
+    </g>
+    <g id="s16" class="satellite tools" transform="translate(610 302)">
+      <circle class="dot" r="4.5"/><text class="label" x="11" y="4"><tspan class="key mono">s16</tspan> 工作流运行时</text>
+    </g>
+
+    <g id="s06" class="satellite runtime" transform="translate(217 256)">
+      <circle class="dot" r="4.7"/><text class="label" x="11" y="4"><tspan class="key mono">s06</tspan> 子 Agent</text>
+    </g>
+    <g id="s11" class="satellite runtime" transform="translate(80 286)">
+      <circle class="dot" r="4.3"/><text class="label" x="11" y="4"><tspan class="key mono">s11</tspan> 后台任务</text>
+    </g>
+    <g id="s12" class="satellite runtime" transform="translate(195 327)">
+      <circle class="dot" r="4.3"/><text class="label" x="11" y="4"><tspan class="key mono">s12</tspan> 定时调度</text>
+    </g>
+    <g id="s13" class="satellite runtime" transform="translate(291 303)">
+      <circle class="dot" r="4.6"/><text class="label" x="11" y="4"><tspan class="key mono">s13</tspan> Agent 团队</text>
+    </g>
+    <g id="s01" class="satellite runtime request" transform="translate(415 278)">
+      <circle class="focus" r="9.5"/><circle class="dot" r="5.6"/><text class="label" x="12" y="4"><tspan class="key mono">s01</tspan> Agent 循环</text>
+    </g>
+    <g id="s15" class="satellite runtime" transform="translate(422 341)">
+      <rect x="-4" y="-4" width="8" height="8" rx="1" fill="var(--background)" stroke="var(--muted)" transform="rotate(45)"/>
+      <text class="label" x="12" y="4"><tspan class="key mono">s15</tspan> Harness 总装</text>
+    </g>
+
+    <g id="instructions" class="hub instructions" transform="translate(391 93)">
+      <circle class="hubring" r="12"/><circle class="hubdot" r="5.8"/>
+      <text class="axis" x="17" y="2">指令</text>
+      <text class="hubtext mono" x="17" y="16">INSTRUCTIONS</text>
+    </g>
+    <g id="memory" class="hub memory" transform="translate(236 175)">
+      <circle class="hubring" r="12"/><circle class="hubdot" r="5.8"/>
+      <text class="axis" x="17" y="1">记忆</text>
+      <text class="hubtext mono" x="17" y="15">MEMORY</text>
+    </g>
+    <g id="tools" class="hub tools" transform="translate(555 187)">
+      <circle class="hubring" r="12"/><circle class="hubdot" r="5.8"/>
+      <text class="axis" x="14" y="19">工具</text>
+      <text class="hubtext mono" x="14" y="32">TOOLS</text>
+    </g>
+
+    <g id="model" transform="translate(402 184)">
+      <circle r="36" fill="var(--background)" stroke="var(--structure)" stroke-dasharray="2 4"/>
+      <circle r="29.5" fill="var(--structure)" stroke="var(--muted)"/>
+      <text class="model-title" y="3" text-anchor="middle">模型</text>
+      <text class="model-caption mono" y="16" text-anchor="middle">MODEL</text>
+    </g>
+  </g>
+
+  <path class="rule" d="M354 415h791"/>
+  <g transform="translate(355 440)">
+    <g class="step prepare instructions">
+      <text class="step-number mono">01 / 05</text><text class="operation" x="59">组装输入</text><text class="event" x="128">按需载入技能与相关记忆，组装模型输入。</text>
+    </g>
+    <g class="step request tools">
+      <text class="step-number mono">02 / 05</text><text class="operation" x="59">请求工具</text><text class="event" x="128">模型发出 read_file，Agent 循环把调用交给前置钩子。</text>
+    </g>
+    <g class="step execute tools">
+      <text class="step-number mono">03 / 05</text><text class="operation" x="59">授权执行</text><text class="event" x="128">PreToolUse 检查路径权限，放行后执行读取。</text>
+    </g>
+    <g class="step result memory">
+      <text class="step-number mono">04 / 05</text><text class="operation" x="59">写回结果</text><text class="event" x="128">PostToolUse 处理结果，tool_result 写回当前对话。</text>
+    </g>
+    <g class="step review instructions">
+      <text class="step-number mono">05 / 05</text><text class="operation" x="59">验收目标</text><text class="event" x="128">独立的 Goal Loop 根据证据决定结束或继续下一轮。</text>
+    </g>
+    <text class="rest" fill="var(--muted)" font-size="11">组装输入 → 请求工具 → 授权执行 → 写回结果 → 验收目标</text>
+  </g>
+  <g transform="translate(1145 440)" text-anchor="end">
+    <text fill="var(--muted)" font-size="10.5">模型 · 能力 · 机制</text>
+  </g>
+</svg>
