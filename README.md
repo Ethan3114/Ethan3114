@@ -1,10 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-light.svg" width="100%" alt="Ethan · AI 产品经理，关注 Agent 工作台、互动影像与语音交互">
-</picture>
+<a href="./assets/harness-graph-preview.svg">
+  <img src="./assets/harness-graph-preview.svg" width="100%" alt="耿江山 Ethan · AI 产品经理。左侧是能力与技术徽标，右侧是 Agent Harness 关系图谱。">
+</a>
 
 <br>
 <br>
