@@ -1,230 +1,506 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1184" height="468" viewBox="0 0 1184 468" role="img" aria-labelledby="title description">
-  <title id="title">耿江山 Ethan · Agent Harness 关系图</title>
-  <desc id="description">左侧是 Ethan 的介绍。右侧模型居中，指令、工具和记忆构成第一圈，17 个课程条目按关联围在外围。活动路径按顺序展示组装输入、请求工具、授权执行、写回结果与验收目标。s15 为总装。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="518" viewBox="0 0 1280 518" role="img" aria-labelledby="title desc">
+  <title id="title">耿江山 Ethan · Agent Harness 关系图谱</title>
+  <desc id="desc">模型、指令、工具、记忆、17 个课程条目及其实现关键词。光标在模块间移动，停留时突出该模块及直接关联的节点。</desc>
+  <metadata>章节名与关键词取自 https://github.com/hubooooooo/claude-code-harness-study/tree/b6e930a3fa672b22037b3dce06f08f4c7e26cc55</metadata>
   <defs>
     <style>
-      svg {
-        --cycle: 17s;
-        --background: #080808;
-        --structure: #363636;
-        --muted: #a3a3a3;
-        --white: #f5f5f5;
-        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      svg { --black: #080808; --edge: #363636; --gray: #a3a3a3; --white: #f5f5f5; font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+      .mono, .keyword, .chapter-id { font-family: Menlo, "SFMono-Regular", Consolas, monospace; }
+      .edge { fill: none; stroke: var(--line-ink, var(--edge)); stroke-width: var(--line-width, .92); }
+      .leader { fill: none; stroke: var(--line-ink, var(--edge)); stroke-width: .65; }
+      .dot { fill: var(--node-ink, var(--gray)); stroke: var(--black); stroke-width: 1.25; }
+      .core .dot, .axis .dot { fill: var(--white); }
+      .keyword .dot { fill: var(--node-ink, var(--gray)); }
+      .node .label { fill: var(--label-ink, var(--white)); paint-order: stroke; stroke: var(--black); stroke-width: 2.1; stroke-linejoin: round; }
+      .core .label { font-size: 19px; font-weight: 680; }
+      .axis .label { font-size: 16px; font-weight: 620; }
+      .module .label { font-size: 12.6px; font-weight: 600; }
+      .chapter-id { font-size: 9px; fill: var(--label-ink, var(--gray)); }
+      .keyword .label { font-size: 10.5px; fill: var(--label-ink, var(--gray)); }
+      .network-base { animation: network-dim 28s ease infinite; }
+      .focus { --line-ink: var(--gray); --line-width: 1.25; --node-ink: var(--white); --label-ink: var(--white); opacity: 0; animation-duration: 28s; animation-iteration-count: infinite; animation-timing-function: ease; }
+      .selected { fill: none; stroke: var(--white); stroke-width: 1; }
+      .cursor { opacity: 0; fill: var(--white); stroke: var(--black); stroke-width: 1.1; stroke-linejoin: round; animation: cursor-move 28s cubic-bezier(.3,.05,.28,1) infinite; }
+      @keyframes network-dim {
+        0%, 100% { opacity: 1; }
+    2.1%, 13.4% { opacity: 1; }
+    4%, 11.9% { opacity: .20; }
+    16.4%, 27.7% { opacity: 1; }
+    18.3%, 26.1% { opacity: .20; }
+    30.7%, 42% { opacity: 1; }
+    32.6%, 40.4% { opacity: .20; }
+    45%, 56.3% { opacity: 1; }
+    46.9%, 54.7% { opacity: .20; }
+    59.3%, 70.6% { opacity: 1; }
+    61.1%, 69% { opacity: .20; }
+    73.6%, 84.9% { opacity: 1; }
+    75.4%, 83.3% { opacity: .20; }
+    87.9%, 99.1% { opacity: 1; }
+    89.7%, 97.6% { opacity: .20; }
       }
-      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
-      .rule { stroke: var(--structure); stroke-width: 1; }
-      .wire, .trace { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .wire { stroke: var(--structure); stroke-width: 1; }
-      .wire.trunk { stroke: var(--muted); stroke-width: 1.3; opacity: .58; }
-      .wire.support { stroke-dasharray: 2 5; }
-      .satellite .dot { fill: var(--muted); stroke: var(--background); stroke-width: 2; }
-      .satellite .focus { fill: none; stroke: var(--white); stroke-width: 1; opacity: 0; }
-      .satellite .label { fill: var(--white); font-size: 12px; paint-order: stroke; stroke: var(--background); stroke-width: 2.5px; stroke-linejoin: round; }
-      .satellite .key { fill: var(--muted); font-size: 9px; }
-      .hub .axis { fill: var(--white); font-size: 16px; font-weight: 650; paint-order: stroke; stroke: var(--background); stroke-width: 3; stroke-linejoin: round; }
-      .hub .hubring { fill: var(--background); stroke: var(--muted); stroke-width: 1.1; }
-      .hub .hubdot { fill: var(--white); }
-      .hub .hubtext { fill: var(--muted); font-size: 8.5px; letter-spacing: .105em; }
-      .model-title { fill: var(--white); font-size: 18px; font-weight: 680; }
-      .model-caption { fill: var(--white); font-size: 8px; letter-spacing: .16em; }
-      .trace { stroke: var(--white); stroke-width: 2.05; stroke-dasharray: .105 1; opacity: 0; }
-      .step, .rest { opacity: 0; }
-      .step .operation { fill: var(--white); font-size: 12.5px; font-weight: 650; }
-      .step .event { fill: var(--muted); font-size: 11px; }
-      .step .step-number { fill: var(--white); font-size: 10px; letter-spacing: .06em; }
-      .trace.prepare { animation: move-prepare var(--cycle) linear infinite; }
-      .trace.request { animation: move-request var(--cycle) linear infinite; }
-      .trace.execute { animation: move-execute var(--cycle) linear infinite; }
-      .trace.result { animation: move-result var(--cycle) linear infinite; }
-      .trace.review { animation: move-review var(--cycle) linear infinite; }
-      .prepare .focus, .step.prepare { animation: show-prepare var(--cycle) ease infinite; }
-      .request .focus, .step.request { animation: show-request var(--cycle) ease infinite; }
-      .execute .focus, .step.execute { animation: show-execute var(--cycle) ease infinite; }
-      .result .focus, .step.result { animation: show-result var(--cycle) ease infinite; }
-      .review .focus, .step.review { animation: show-review var(--cycle) ease infinite; }
-
-      @keyframes move-prepare {
-        0%, 2% { opacity: 0; stroke-dashoffset: .105; }
-        5% { opacity: .96; }
-        17% { opacity: .96; stroke-dashoffset: -1; }
-        20%, 100% { opacity: 0; stroke-dashoffset: -1; }
+      @keyframes cursor-move {
+        0%, 100% { transform: translate(536.1px,61.3px); opacity: 0; }
+    0.1% { transform: translate(536.1px,61.3px); opacity: 0; }
+    0.7% { opacity: .72; }
+    3.4%, 12.4% { transform: translate(518.4px,252.4px); opacity: 1; }
+    13.6% { opacity: 0; }
+    14.4% { transform: translate(518.4px,252.4px); opacity: 0; }
+    15% { opacity: .72; }
+    17.7%, 26.7% { transform: translate(611.8px,129.8px); opacity: 1; }
+    27.9% { opacity: 0; }
+    28.7% { transform: translate(611.8px,129.8px); opacity: 0; }
+    29.3% { opacity: .72; }
+    32%, 41% { transform: translate(410.9px,55.6px); opacity: 1; }
+    42.1% { opacity: 0; }
+    43% { transform: translate(410.9px,55.6px); opacity: 0; }
+    43.6% { opacity: .72; }
+    46.3%, 55.3% { transform: translate(151.4px,238.9px); opacity: 1; }
+    56.4% { opacity: 0; }
+    57.3% { transform: translate(151.4px,238.9px); opacity: 0; }
+    57.9% { opacity: .72; }
+    60.6%, 69.6% { transform: translate(133.2px,447.4px); opacity: 1; }
+    70.7% { opacity: 0; }
+    71.6% { transform: translate(133.2px,447.4px); opacity: 0; }
+    72.1% { opacity: .72; }
+    74.9%, 83.9% { transform: translate(465.9px,352.7px); opacity: 1; }
+    85% { opacity: 0; }
+    85.9% { transform: translate(465.9px,352.7px); opacity: 0; }
+    86.4% { opacity: .72; }
+    89.1%, 98.1% { transform: translate(536.1px,61.3px); opacity: 1; }
+    99.3% { opacity: 0; }
       }
-      @keyframes move-request {
-        0%, 20% { opacity: 0; stroke-dashoffset: .105; }
-        23% { opacity: .96; }
-        34% { opacity: .96; stroke-dashoffset: -1; }
-        37%, 100% { opacity: 0; stroke-dashoffset: -1; }
-      }
-      @keyframes move-execute {
-        0%, 38% { opacity: 0; stroke-dashoffset: .105; }
-        41% { opacity: .96; }
-        52% { opacity: .96; stroke-dashoffset: -1; }
-        55%, 100% { opacity: 0; stroke-dashoffset: -1; }
-      }
-      @keyframes move-result {
-        0%, 56% { opacity: 0; stroke-dashoffset: .105; }
-        59% { opacity: .96; }
-        70% { opacity: .96; stroke-dashoffset: -1; }
-        73%, 100% { opacity: 0; stroke-dashoffset: -1; }
-      }
-      @keyframes move-review {
-        0%, 74% { opacity: 0; stroke-dashoffset: .105; }
-        77% { opacity: .96; }
-        86% { opacity: .96; stroke-dashoffset: -1; }
-        89%, 100% { opacity: 0; stroke-dashoffset: -1; }
-      }
-      @keyframes show-prepare { 0%, 21%, 100% { opacity: 0; } 2%, 18% { opacity: 1; } }
-      @keyframes show-request { 0%, 20%, 39%, 100% { opacity: 0; } 22%, 36% { opacity: 1; } }
-      @keyframes show-execute { 0%, 38%, 57%, 100% { opacity: 0; } 40%, 54% { opacity: 1; } }
-      @keyframes show-result { 0%, 56%, 75%, 100% { opacity: 0; } 58%, 72% { opacity: 1; } }
-      @keyframes show-review { 0%, 74%, 100% { opacity: 0; } 76%, 96% { opacity: 1; } }
-
+  .focus-s01 { animation-name: focus-s01; }
+  @keyframes focus-s01 {
+    0%, 2.9%, 13.3%, 100% { opacity: 0; }
+    4.1%, 11.9% { opacity: 1; }
+  }
+  .focus-s04 { animation-name: focus-s04; }
+  @keyframes focus-s04 {
+    0%, 17.1%, 27.6%, 100% { opacity: 0; }
+    18.4%, 26.1% { opacity: 1; }
+  }
+  .focus-s07 { animation-name: focus-s07; }
+  @keyframes focus-s07 {
+    0%, 31.4%, 41.9%, 100% { opacity: 0; }
+    32.7%, 40.4% { opacity: 1; }
+  }
+  .focus-s08 { animation-name: focus-s08; }
+  @keyframes focus-s08 {
+    0%, 45.7%, 56.1%, 100% { opacity: 0; }
+    47%, 54.7% { opacity: 1; }
+  }
+  .focus-s13 { animation-name: focus-s13; }
+  @keyframes focus-s13 {
+    0%, 60%, 70.4%, 100% { opacity: 0; }
+    61.3%, 69% { opacity: 1; }
+  }
+  .focus-s15 { animation-name: focus-s15; }
+  @keyframes focus-s15 {
+    0%, 74.3%, 84.7%, 100% { opacity: 0; }
+    75.6%, 83.3% { opacity: 1; }
+  }
+  .focus-s17 { animation-name: focus-s17; }
+  @keyframes focus-s17 {
+    0%, 88.6%, 99%, 100% { opacity: 0; }
+    89.9%, 97.6% { opacity: 1; }
+  }
       @media (prefers-reduced-motion: reduce) {
-        .trace, .satellite .focus, .step { animation: none !important; display: none; }
-        .rest { opacity: 1; }
+        .network-base { animation: none; }
+        .focus, .cursor { animation: none; display: none; }
       }
     </style>
+    <path class="edge" id="edge-0" data-source="model" data-target="instructions" d="M431.7 244L324.5 126.2"/>
+    <path class="edge" id="edge-1" data-source="model" data-target="tools" d="M431.7 244L602.3 232.2"/>
+    <path class="edge" id="edge-2" data-source="model" data-target="memory" d="M431.7 244L236.6 295.1"/>
+    <path class="edge" id="edge-3" data-source="model" data-target="s01" d="M431.7 244L509.6 248.4"/>
+    <path class="edge" id="edge-4" data-source="instructions" data-target="s05" d="M324.5 126.2L170.5 84.9"/>
+    <path class="edge" id="edge-5" data-source="instructions" data-target="s07" d="M324.5 126.2L402.3 51.6"/>
+    <path class="edge" id="edge-6" data-source="instructions" data-target="kSubSystem" d="M324.5 126.2L215.4 227.7"/>
+    <path class="edge" id="edge-7" data-source="tools" data-target="s02" d="M602.3 232.2L705.9 204.4"/>
+    <path class="edge" id="edge-8" data-source="tools" data-target="s03" d="M602.3 232.2L759.3 93.8"/>
+    <path class="edge" id="edge-9" data-source="tools" data-target="s04" d="M602.3 232.2L602.6 125.8"/>
+    <path class="edge" id="edge-10" data-source="tools" data-target="s06" d="M602.3 232.2L334.9 195.8"/>
+    <path class="edge" id="edge-11" data-source="tools" data-target="s14" d="M602.3 232.2L766.8 310.9"/>
+    <path class="edge" id="edge-12" data-source="memory" data-target="s08" d="M236.6 295.1L142.5 234.9"/>
+    <path class="edge" id="edge-13" data-source="memory" data-target="s09" d="M236.6 295.1L158.6 376.6"/>
+    <path class="edge" id="edge-14" data-source="memory" data-target="kMessages" d="M236.6 295.1L439 307.9"/>
+    <path class="edge" id="edge-15" data-source="s01" data-target="s02" d="M509.6 248.4L705.9 204.4"/>
+    <path class="edge" id="edge-16" data-source="s02" data-target="s03" d="M705.9 204.4L759.3 93.8"/>
+    <path class="edge" id="edge-17" data-source="s03" data-target="s04" d="M759.3 93.8L602.6 125.8"/>
+    <path class="edge" id="edge-18" data-source="s04" data-target="s06" d="M602.6 125.8L334.9 195.8"/>
+    <path class="edge" id="edge-19" data-source="s04" data-target="s17" d="M602.6 125.8L527.3 57.3"/>
+    <path class="edge" id="edge-20" data-source="s10" data-target="s13" d="M292.3 430.6L124.4 443.4"/>
+    <path class="edge" id="edge-21" data-source="s15" data-target="s04" d="M455.7 348.7L602.6 125.8"/>
+    <path class="edge" id="edge-22" data-source="s15" data-target="s08" d="M455.7 348.7L142.5 234.9"/>
+    <path class="edge" id="edge-23" data-source="s15" data-target="s09" d="M455.7 348.7L158.6 376.6"/>
+    <path class="edge" id="edge-24" data-source="s15" data-target="s10" d="M455.7 348.7L292.3 430.6"/>
+    <path class="edge" id="edge-25" data-source="s15" data-target="s11" d="M455.7 348.7L534.5 429.8"/>
+    <path class="edge" id="edge-26" data-source="s15" data-target="s12" d="M455.7 348.7L640.9 440"/>
+    <path class="edge" id="edge-27" data-source="s15" data-target="s13" d="M455.7 348.7L124.4 443.4"/>
+    <path class="edge" id="edge-28" data-source="s15" data-target="s14" d="M455.7 348.7L766.8 310.9"/>
+    <path class="edge" id="edge-29" data-source="s15" data-target="s16" d="M455.7 348.7L785.7 415.2"/>
+    <path class="edge" id="edge-30" data-source="s01" data-target="kLoop" d="M509.6 248.4L513.6 337.6"/>
+    <path class="edge" id="edge-31" data-source="s01" data-target="kMessages" d="M509.6 248.4L439 307.9"/>
+    <path class="edge" id="edge-32" data-source="s01" data-target="kToolUse" d="M509.6 248.4L563 166.1"/>
+    <path class="edge" id="edge-33" data-source="s01" data-target="kToolResult" d="M509.6 248.4L495.7 144.7"/>
+    <path class="edge" id="edge-34" data-source="s02" data-target="kHandlers" d="M705.9 204.4L818.6 179.6"/>
+    <path class="edge" id="edge-35" data-source="s02" data-target="kReadFile" d="M705.9 204.4L812.1 250.9"/>
+    <path class="edge" id="edge-36" data-source="s02" data-target="kToolResult" d="M705.9 204.4L495.7 144.7"/>
+    <path class="edge" id="edge-37" data-source="s03" data-target="kPermission" d="M759.3 93.8L823.3 47"/>
+    <path class="edge" id="edge-38" data-source="s03" data-target="kDenyList" d="M759.3 93.8L873.2 114.1"/>
+    <path class="edge" id="edge-39" data-source="s03" data-target="kAskUser" d="M759.3 93.8L808.1 24"/>
+    <path class="edge" id="edge-40" data-source="s04" data-target="kPreTool" d="M602.6 125.8L483.9 194.5"/>
+    <path class="edge" id="edge-41" data-source="s04" data-target="kPostTool" d="M602.6 125.8L709.3 115.9"/>
+    <path class="edge" id="edge-42" data-source="s04" data-target="kPromptSubmit" d="M602.6 125.8L652.4 24"/>
+    <path class="edge" id="edge-43" data-source="s04" data-target="kStop" d="M602.6 125.8L619.5 42.8"/>
+    <path class="edge" id="edge-44" data-source="s05" data-target="kTodoWrite" d="M170.5 84.9L287.6 200.4"/>
+    <path class="edge" id="edge-45" data-source="s05" data-target="kTodoManager" d="M170.5 84.9L132 24"/>
+    <path class="edge" id="edge-46" data-source="s05" data-target="kProgress" d="M170.5 84.9L53.2 97.8"/>
+    <path class="edge" id="edge-47" data-source="s06" data-target="kTaskTool" d="M334.9 195.8L354.1 288"/>
+    <path class="edge" id="edge-48" data-source="s06" data-target="kSubagent" d="M334.9 195.8L210.8 167.2"/>
+    <path class="edge" id="edge-49" data-source="s06" data-target="kSubSystem" d="M334.9 195.8L215.4 227.7"/>
+    <path class="edge" id="edge-50" data-source="s06" data-target="kToolResult" d="M334.9 195.8L495.7 144.7"/>
+    <path class="edge" id="edge-51" data-source="s06" data-target="kPreTool" d="M334.9 195.8L483.9 194.5"/>
+    <path class="edge" id="edge-52" data-source="s07" data-target="kSkillLoader" d="M402.3 51.6L364.6 24"/>
+    <path class="edge" id="edge-53" data-source="s07" data-target="kSkillFile" d="M402.3 51.6L441 24"/>
+    <path class="edge" id="edge-54" data-source="s07" data-target="kLoadSkill" d="M402.3 51.6L300.5 24"/>
+    <path class="edge" id="edge-55" data-source="s07" data-target="kToolResult" d="M402.3 51.6L495.7 144.7"/>
+    <path class="edge" id="edge-56" data-source="s08" data-target="kBudget" d="M142.5 234.9L18 217.4"/>
+    <path class="edge" id="edge-57" data-source="s08" data-target="kSnip" d="M142.5 234.9L26.4 151.1"/>
+    <path class="edge" id="edge-58" data-source="s08" data-target="kMicro" d="M142.5 234.9L18 284.7"/>
+    <path class="edge" id="edge-59" data-source="s08" data-target="kCompact" d="M142.5 234.9L280.2 285.3"/>
+    <path class="edge" id="edge-60" data-source="s08" data-target="kMessages" d="M142.5 234.9L439 307.9"/>
+    <path class="edge" id="edge-61" data-source="s09" data-target="kMemoryFile" d="M158.6 376.6L45 413.6"/>
+    <path class="edge" id="edge-62" data-source="s09" data-target="kRecall" d="M158.6 376.6L290.2 379.7"/>
+    <path class="edge" id="edge-63" data-source="s09" data-target="kExtract" d="M158.6 376.6L89 491.5"/>
+    <path class="edge" id="edge-64" data-source="s09" data-target="kConsolidate" d="M158.6 376.6L76.7 319.9"/>
+    <path class="edge" id="edge-65" data-source="s10" data-target="kTasks" d="M292.3 430.6L250.6 494"/>
+    <path class="edge" id="edge-66" data-source="s10" data-target="kBlocked" d="M292.3 430.6L202.2 441.4"/>
+    <path class="edge" id="edge-67" data-source="s10" data-target="kClaimTask" d="M292.3 430.6L166.4 485.6"/>
+    <path class="edge" id="edge-68" data-source="s10" data-target="kCompleteTask" d="M292.3 430.6L230.2 385.7"/>
+    <path class="edge" id="edge-69" data-source="s11" data-target="kRunBackground" d="M534.5 429.8L574.5 494"/>
+    <path class="edge" id="edge-70" data-source="s11" data-target="kBgId" d="M534.5 429.8L501.2 494"/>
+    <path class="edge" id="edge-71" data-source="s11" data-target="kNotification" d="M534.5 429.8L611.3 469.5"/>
+    <path class="edge" id="edge-72" data-source="s11" data-target="kMessages" d="M534.5 429.8L439 307.9"/>
+    <path class="edge" id="edge-73" data-source="s12" data-target="kCronJob" d="M640.9 440L726.5 494"/>
+    <path class="edge" id="edge-74" data-source="s12" data-target="kPending" d="M640.9 440L666.1 494"/>
+    <path class="edge" id="edge-75" data-source="s12" data-target="kAgentLock" d="M640.9 440L762.5 462.6"/>
+    <path class="edge" id="edge-76" data-source="s12" data-target="kMessages" d="M640.9 440L439 307.9"/>
+    <path class="edge" id="edge-77" data-source="s13" data-target="kTeammate" d="M124.4 443.4L18 494"/>
+    <path class="edge" id="edge-78" data-source="s13" data-target="kBus" d="M124.4 443.4L18 425.2"/>
+    <path class="edge" id="edge-79" data-source="s13" data-target="kWorktree" d="M124.4 443.4L59 494"/>
+    <path class="edge" id="edge-80" data-source="s13" data-target="kClaimTask" d="M124.4 443.4L166.4 485.6"/>
+    <path class="edge" id="edge-81" data-source="s14" data-target="kMcpClient" d="M766.8 310.9L898.7 306.6"/>
+    <path class="edge" id="edge-82" data-source="s14" data-target="kConnectMcp" d="M766.8 310.9L866.8 378"/>
+    <path class="edge" id="edge-83" data-source="s14" data-target="kToolPool" d="M766.8 310.9L689 377.4"/>
+    <path class="edge" id="edge-84" data-source="s15" data-target="kLoop" d="M455.7 348.7L513.6 337.6"/>
+    <path class="edge" id="edge-85" data-source="s15" data-target="kMessages" d="M455.7 348.7L439 307.9"/>
+    <path class="edge" id="edge-86" data-source="s15" data-target="kToolPool" d="M455.7 348.7L689 377.4"/>
+    <path class="edge" id="edge-87" data-source="s15" data-target="kCompact" d="M455.7 348.7L280.2 285.3"/>
+    <path class="edge" id="edge-88" data-source="s15" data-target="kRetry" d="M455.7 348.7L470.9 440"/>
+    <path class="edge" id="edge-89" data-source="s15" data-target="kRecall" d="M455.7 348.7L290.2 379.7"/>
+    <path class="edge" id="edge-90" data-source="s15" data-target="kPreTool" d="M455.7 348.7L483.9 194.5"/>
+    <path class="edge" id="edge-91" data-source="s15" data-target="kTodoWrite" d="M455.7 348.7L287.6 200.4"/>
+    <path class="edge" id="edge-92" data-source="s15" data-target="kTaskTool" d="M455.7 348.7L354.1 288"/>
+    <path class="edge" id="edge-93" data-source="s16" data-target="kWorkflow" d="M785.7 415.2L905.4 456.3"/>
+    <path class="edge" id="edge-94" data-source="s16" data-target="kJournal" d="M785.7 415.2L860.4 494"/>
+    <path class="edge" id="edge-95" data-source="s16" data-target="kParallel" d="M785.7 415.2L906 385.5"/>
+    <path class="edge" id="edge-96" data-source="s16" data-target="kPipeline" d="M785.7 415.2L807.7 494"/>
+    <path class="edge" id="edge-97" data-source="s16" data-target="kToolPool" d="M785.7 415.2L689 377.4"/>
+    <path class="edge" id="edge-98" data-source="s17" data-target="kGoalCommand" d="M527.3 57.3L561.4 24"/>
+    <path class="edge" id="edge-99" data-source="s17" data-target="kStop" d="M527.3 57.3L619.5 42.8"/>
+    <path class="edge" id="edge-100" data-source="s17" data-target="kGoalController" d="M527.3 57.3L614.7 24"/>
+    <path class="edge" id="edge-101" data-source="s17" data-target="kEvaluator" d="M527.3 57.3L499.1 24"/>
+    <path class="edge" id="edge-102" data-source="s17" data-target="kMessages" d="M527.3 57.3L439 307.9"/>
+    <path class="edge" id="edge-103" data-source="kToolUse" data-target="kToolResult" d="M563 166.1L495.7 144.7"/>
+    <path class="edge" id="edge-104" data-source="kPreTool" data-target="kPermission" d="M483.9 194.5L823.3 47"/>
+    <path class="edge" id="edge-105" data-source="kSkillLoader" data-target="kLoadSkill" d="M364.6 24L300.5 24"/>
+    <path class="edge" id="edge-106" data-source="kNotification" data-target="kMessages" d="M611.3 469.5L439 307.9"/>
+    <path class="edge" id="edge-107" data-source="kBlocked" data-target="kClaimTask" d="M202.2 441.4L166.4 485.6"/>
+    <path class="edge" id="edge-108" data-source="kWorkflow" data-target="kJournal" d="M905.4 456.3L860.4 494"/>
+    <path class="edge" id="edge-109" data-source="kGoalController" data-target="kEvaluator" d="M614.7 24L499.1 24"/>
+    <g id="node-model" class="node core"><circle class="dot" cx="431.7" cy="244" r="15.5"/><text class="label" x="411.7" y="280.5">模型</text></g>
+    <g id="node-instructions" class="node axis"><circle class="dot" cx="324.5" cy="126.2" r="9.5"/><text class="label" x="307.5" y="154">指令</text></g>
+    <g id="node-tools" class="node axis"><circle class="dot" cx="602.3" cy="232.2" r="9.5"/><text class="label" x="585.3" y="259.9">工具</text></g>
+    <g id="node-memory" class="node axis"><circle class="dot" cx="236.6" cy="295.1" r="9.5"/><text class="label" x="219.6" y="322.9">记忆</text></g>
+    <g id="node-s01" class="node module"><circle class="dot" cx="509.6" cy="248.4" r="6.8"/><text class="label" x="462.9" y="270.4"><tspan class="chapter-id">s01</tspan><tspan dx="4">Agent Loop</tspan></text></g>
+    <g id="node-s02" class="node module"><circle class="dot" cx="705.9" cy="204.4" r="6.8"/><text class="label" x="668.1" y="226.4"><tspan class="chapter-id">s02</tspan><tspan dx="4">Tool Use</tspan></text></g>
+    <g id="node-s03" class="node module"><circle class="dot" cx="759.3" cy="93.8" r="6.8"/><text class="label" x="771.1" y="97.7"><tspan class="chapter-id">s03</tspan><tspan dx="4">Permission</tspan></text></g>
+    <g id="node-s04" class="node module"><circle class="dot" cx="602.6" cy="125.8" r="7.2"/><text class="label" x="571.2" y="148.2"><tspan class="chapter-id">s04</tspan><tspan dx="4">Hooks</tspan></text></g>
+    <g id="node-s05" class="node module"><circle class="dot" cx="170.5" cy="84.9" r="6.5"/><text class="label" x="128" y="106.6"><tspan class="chapter-id">s05</tspan><tspan dx="4">TodoWrite</tspan></text></g>
+    <g id="node-s06" class="node module"><circle class="dot" cx="334.9" cy="195.8" r="7"/><text class="label" x="294.2" y="217.9"><tspan class="chapter-id">s06</tspan><tspan dx="4">Subagent</tspan></text></g>
+    <g id="node-s07" class="node module"><circle class="dot" cx="402.3" cy="51.6" r="6.6"/><text class="label" x="351.7" y="73.5"><tspan class="chapter-id">s07</tspan><tspan dx="4">Skill Loading</tspan></text></g>
+    <g id="node-s08" class="node module"><circle class="dot" cx="142.5" cy="234.9" r="7"/><text class="label" x="77.5" y="257.1"><tspan class="chapter-id">s08</tspan><tspan dx="4">Context Compact</tspan></text></g>
+    <g id="node-s09" class="node module"><circle class="dot" cx="158.6" cy="376.6" r="6.8"/><text class="label" x="122" y="398.6"><tspan class="chapter-id">s09</tspan><tspan dx="4">Memory</tspan></text></g>
+    <g id="node-s10" class="node module"><circle class="dot" cx="292.3" cy="430.6" r="6.8"/><text class="label" x="242.6" y="452.6"><tspan class="chapter-id">s10</tspan><tspan dx="4">Task System</tspan></text></g>
+    <g id="node-s11" class="node module"><circle class="dot" cx="534.5" cy="429.8" r="6.6"/><text class="label" x="467" y="415.8"><tspan class="chapter-id">s11</tspan><tspan dx="4">Background Tasks</tspan></text></g>
+    <g id="node-s12" class="node module"><circle class="dot" cx="640.9" cy="440" r="6.6"/><text class="label" x="512.3" y="454.8"><tspan class="chapter-id">s12</tspan><tspan dx="4">Cron Scheduler</tspan></text></g>
+    <g id="node-s13" class="node module"><circle class="dot" cx="124.4" cy="443.4" r="6.8"/><text class="label" x="73.4" y="465.4"><tspan class="chapter-id">s13</tspan><tspan dx="4">Agent Teams</tspan></text></g>
+    <g id="node-s14" class="node module"><circle class="dot" cx="766.8" cy="310.9" r="6.6"/><text class="label" x="719.7" y="332.8"><tspan class="chapter-id">s14</tspan><tspan dx="4">MCP Plugin</tspan></text></g>
+    <g id="node-s15" class="node module"><rect class="dot" x="-5.6" y="-5.6" width="11.2" height="11.2" rx="1" transform="translate(455.7 348.7) rotate(45)"/><text class="label" x="359.7" y="372.1"><tspan class="chapter-id">s15</tspan><tspan dx="4">Agent Harness 集成（总装）</tspan></text></g>
+    <g id="node-s16" class="node module"><circle class="dot" cx="785.7" cy="415.2" r="6.8"/><text class="label" x="718.5" y="437.2"><tspan class="chapter-id">s16</tspan><tspan dx="4">Workflow Runtime</tspan></text></g>
+    <g id="node-s17" class="node module"><circle class="dot" cx="527.3" cy="57.3" r="6.8"/><text class="label" x="484.4" y="79.3"><tspan class="chapter-id">s17</tspan><tspan dx="4">Goal Loop</tspan></text></g>
+    <g id="node-kLoop" class="node keyword"><circle class="dot" cx="513.6" cy="337.6" r="3.2"/><text class="label" x="481" y="354">agent_loop</text></g>
+    <g id="node-kMessages" class="node keyword"><circle class="dot" cx="439" cy="307.9" r="3.8"/><text class="label" x="412.7" y="325.1">messages</text></g>
+    <g id="node-kToolUse" class="node keyword"><circle class="dot" cx="563" cy="166.1" r="3.2"/><text class="label" x="536.7" y="182.6">tool_use</text></g>
+    <g id="node-kToolResult" class="node keyword"><circle class="dot" cx="495.7" cy="144.7" r="3.5"/><text class="label" x="460" y="161.6">tool_result</text></g>
+    <g id="node-kHandlers" class="node keyword"><circle class="dot" cx="818.6" cy="179.6" r="3"/><text class="label" x="776.5" y="195.9">TOOL_HANDLERS</text></g>
+    <g id="node-kReadFile" class="node keyword"><circle class="dot" cx="812.1" cy="250.9" r="3"/><text class="label" x="782.7" y="267.2">read_file</text></g>
+    <g id="node-kPermission" class="node keyword"><circle class="dot" cx="823.3" cy="47" r="3.2"/><text class="label" x="771.8" y="63.5">check_permission</text></g>
+    <g id="node-kDenyList" class="node keyword"><circle class="dot" cx="873.2" cy="114.1" r="3"/><text class="label" x="843.7" y="130.4">DENY_LIST</text></g>
+    <g id="node-kAskUser" class="node keyword"><circle class="dot" cx="808.1" cy="24" r="3"/><text class="label" x="816" y="27.3">ask_user</text></g>
+    <g id="node-kPreTool" class="node keyword"><circle class="dot" cx="483.9" cy="194.5" r="3.4"/><text class="label" x="451.3" y="211.3">PreToolUse</text></g>
+    <g id="node-kPostTool" class="node keyword"><circle class="dot" cx="709.3" cy="115.9" r="3"/><text class="label" x="673.6" y="132.2">PostToolUse</text></g>
+    <g id="node-kPromptSubmit" class="node keyword"><circle class="dot" cx="652.4" cy="24" r="3"/><text class="label" x="660.4" y="27.3">UserPromptSubmit</text></g>
+    <g id="node-kStop" class="node keyword"><circle class="dot" cx="619.5" cy="42.8" r="3.2"/><text class="label" x="584" y="46">Stop</text></g>
+    <g id="node-kTodoWrite" class="node keyword"><circle class="dot" cx="287.6" cy="200.4" r="3.2"/><text class="label" x="214.3" y="203.6">todo_write</text></g>
+    <g id="node-kTodoManager" class="node keyword"><circle class="dot" cx="132" cy="24" r="3"/><text class="label" x="96.2" y="40.3">TodoManager</text></g>
+    <g id="node-kProgress" class="node keyword"><circle class="dot" cx="53.2" cy="97.8" r="3"/><text class="label" x="17.5" y="114.1">in_progress</text></g>
+    <g id="node-kSubagent" class="node keyword"><circle class="dot" cx="210.8" cy="167.2" r="3"/><text class="label" x="171.9" y="183.5">run_subagent</text></g>
+    <g id="node-kTaskTool" class="node keyword"><circle class="dot" cx="354.1" cy="288" r="3.2"/><text class="label" x="340.5" y="304.5">task</text></g>
+    <g id="node-kSubSystem" class="node keyword"><circle class="dot" cx="215.4" cy="227.7" r="3.2"/><text class="label" x="223.6" y="231">SUB_SYSTEM</text></g>
+    <g id="node-kSkillLoader" class="node keyword"><circle class="dot" cx="364.6" cy="24" r="3.2"/><text class="label" x="284.4" y="41">SkillLoader</text></g>
+    <g id="node-kSkillFile" class="node keyword"><circle class="dot" cx="441" cy="24" r="3"/><text class="label" x="380.5" y="27.3">SKILL.md</text></g>
+    <g id="node-kLoadSkill" class="node keyword"><circle class="dot" cx="300.5" cy="24" r="3.2"/><text class="label" x="227.2" y="27.3">load_skill</text></g>
+    <g id="node-kBudget" class="node keyword"><circle class="dot" cx="18" cy="217.4" r="3"/><text class="label" x="26" y="220.6">tool_result_budget</text></g>
+    <g id="node-kSnip" class="node keyword"><circle class="dot" cx="26.4" cy="151.1" r="3"/><text class="label" x="34.4" y="154.3">snip_compact</text></g>
+    <g id="node-kMicro" class="node keyword"><circle class="dot" cx="18" cy="284.7" r="3"/><text class="label" x="26" y="288">micro_compact</text></g>
+    <g id="node-kCompact" class="node keyword"><circle class="dot" cx="280.2" cy="285.3" r="3.2"/><text class="label" x="231.7" y="275.3">compact_history</text></g>
+    <g id="node-kMemoryFile" class="node keyword"><circle class="dot" cx="45" cy="413.6" r="3"/><text class="label" x="15.6" y="403.8">MEMORY.md</text></g>
+    <g id="node-kRecall" class="node keyword"><circle class="dot" cx="290.2" cy="379.7" r="3.2"/><text class="label" x="298" y="391.5">select_relevant_memories</text></g>
+    <g id="node-kExtract" class="node keyword"><circle class="dot" cx="89" cy="491.5" r="3"/><text class="label" x="37.4" y="481.7">extract_memories</text></g>
+    <g id="node-kConsolidate" class="node keyword"><circle class="dot" cx="76.7" cy="319.9" r="3"/><text class="label" x="84.6" y="323.2">consolidate_memories</text></g>
+    <g id="node-kTasks" class="node keyword"><circle class="dot" cx="250.6" cy="494" r="3"/><text class="label" x="258.6" y="497.3">.tasks</text></g>
+    <g id="node-kBlocked" class="node keyword"><circle class="dot" cx="202.2" cy="441.4" r="3.2"/><text class="label" x="210.1" y="436.1">blockedBy</text></g>
+    <g id="node-kClaimTask" class="node keyword"><circle class="dot" cx="166.4" cy="485.6" r="3.3"/><text class="label" x="174.7" y="488.8">claim_task</text></g>
+    <g id="node-kCompleteTask" class="node keyword"><circle class="dot" cx="230.2" cy="385.7" r="3"/><text class="label" x="188.1" y="375.9">complete_task</text></g>
+    <g id="node-kRunBackground" class="node keyword"><circle class="dot" cx="574.5" cy="494" r="3"/><text class="label" x="456.5" y="483.6">run_in_background</text></g>
+    <g id="node-kBgId" class="node keyword"><path class="leader" d="M501.2 494L450.3 494"/><circle class="dot" cx="501.2" cy="494" r="3"/><text class="label" x="415.7" y="497.3">bg_id</text></g>
+    <g id="node-kNotification" class="node keyword"><circle class="dot" cx="611.3" cy="469.5" r="3.2"/><text class="label" x="619.5" y="472.8">task_notification</text></g>
+    <g id="node-kCronJob" class="node keyword"><circle class="dot" cx="726.5" cy="494" r="3"/><text class="label" x="738.2" y="480.5">CronJob</text></g>
+    <g id="node-kPending" class="node keyword"><path class="leader" d="M666.1 494L703.2 456.9"/><circle class="dot" cx="666.1" cy="494" r="3"/><text class="label" x="704.2" y="454">pending_delivery</text></g>
+    <g id="node-kAgentLock" class="node keyword"><path class="leader" d="M762.5 462.6L813.4 462.6"/><circle class="dot" cx="762.5" cy="462.6" r="3"/><text class="label" x="814.4" y="465.8">agent_lock</text></g>
+    <g id="node-kTeammate" class="node keyword"><path class="leader" d="M18 494L79.1 432.9"/><circle class="dot" cx="18" cy="494" r="3"/><text class="label" x="80.1" y="430.1">TeammateRuntime</text></g>
+    <g id="node-kBus" class="node keyword"><circle class="dot" cx="18" cy="425.2" r="3"/><text class="label" x="29.7" y="445.2">MessageBus</text></g>
+    <g id="node-kWorktree" class="node keyword"><path class="leader" d="M59 494L96 494"/><circle class="dot" cx="59" cy="494" r="3"/><text class="label" x="97" y="497.3">worktree</text></g>
+    <g id="node-kMcpClient" class="node keyword"><circle class="dot" cx="898.7" cy="306.6" r="3"/><text class="label" x="831.8" y="309.9">MCPClient</text></g>
+    <g id="node-kConnectMcp" class="node keyword"><circle class="dot" cx="866.8" cy="378" r="3"/><text class="label" x="787.3" y="381.2">connect_mcp</text></g>
+    <g id="node-kToolPool" class="node keyword"><circle class="dot" cx="689" cy="377.4" r="3.3"/><text class="label" x="631.1" y="394">assemble_tool_pool</text></g>
+    <g id="node-kRetry" class="node keyword"><circle class="dot" cx="470.9" cy="440" r="3"/><text class="label" x="438.3" y="456.3">with_retry</text></g>
+    <g id="node-kWorkflow" class="node keyword"><path class="leader" d="M905.4 456.3L873.2 424"/><circle class="dot" cx="905.4" cy="456.3" r="3.2"/><text class="label" x="819.6" y="421.2">Workflow</text></g>
+    <g id="node-kJournal" class="node keyword"><circle class="dot" cx="860.4" cy="494" r="3.2"/><text class="label" x="812" y="484">WorkflowJournal</text></g>
+    <g id="node-kParallel" class="node keyword"><circle class="dot" cx="906" cy="385.5" r="3"/><text class="label" x="845.7" y="397.2">parallel</text></g>
+    <g id="node-kPipeline" class="node keyword"><circle class="dot" cx="807.7" cy="494" r="3"/><text class="label" x="747.1" y="497.3">pipeline</text></g>
+    <g id="node-kGoalCommand" class="node keyword"><circle class="dot" cx="561.4" cy="24" r="3"/><text class="label" x="569.4" y="27.3">/goal</text></g>
+    <g id="node-kGoalController" class="node keyword"><path class="leader" d="M614.7 24L628.7 38"/><circle class="dot" cx="614.7" cy="24" r="3.2"/><text class="label" x="629.7" y="47.3">GoalController</text></g>
+    <g id="node-kEvaluator" class="node keyword"><circle class="dot" cx="499.1" cy="24" r="3.2"/><text class="label" x="438.1" y="40.5">PromptGoalEvaluator</text></g>
   </defs>
-
-  <rect x=".6" y=".6" width="1182.8" height="466.8" rx="18" fill="var(--background)" stroke="var(--structure)"/>
-  <path class="rule" d="M326 36v396"/>
-
-  <g id="profile">
-    <text x="42" y="139" fill="var(--muted)" font-size="13" letter-spacing=".09em">AI 产品经理</text>
+  <rect x=".6" y=".6" width="1278.8" height="516.8" rx="18" fill="var(--black)" stroke="var(--edge)"/>
+  <path d="M326 40v438" stroke="var(--edge)"/>
+  <g id="profile" transform="translate(0 25)">
+    <text x="42" y="139" fill="var(--gray)" font-size="13" letter-spacing=".09em">AI 产品经理</text>
     <text x="38" y="216" fill="var(--white)" font-size="76" font-weight="685" letter-spacing="-5">Ethan</text>
     <text x="43" y="256" fill="var(--white)" font-size="25" font-weight="520" letter-spacing="3">耿江山</text>
-    <text x="43" y="307" fill="var(--muted)" font-size="14">把想弄清楚的产品问题，</text>
-    <text x="43" y="329" fill="var(--muted)" font-size="14">做成可以试用的原型。</text>
-    <path d="M44 352h23" stroke="var(--muted)"/>
+    <text x="43" y="307" fill="var(--gray)" font-size="14">把想弄清楚的产品问题，</text>
+    <text x="43" y="329" fill="var(--gray)" font-size="14">做成可以试用的原型。</text>
+    <path d="M44 352h23" stroke="var(--gray)"/>
     <text x="43" y="378" fill="var(--white)" font-size="13">Agent 工作台 · 互动影像 · 语音交互</text>
   </g>
-
-  <text x="355" y="38" class="mono" fill="var(--white)" font-size="14.5" font-weight="600" letter-spacing=".13em">AGENT HARNESS</text>
-  <text x="1145" y="37" text-anchor="end" fill="var(--muted)" font-size="11">16 个组件 · 1 章总装</text>
-
-  <g transform="translate(337 46)" id="network">
-    <!-- 实线是主要连接，虚线表示共享运行机制。 -->
-    <g aria-hidden="true">
-      <path class="wire trunk" d="M391 93Q370 136 402 184"/>
-      <path class="wire trunk" d="M236 175C300 180 349 184 402 184"/>
-      <path class="wire trunk" d="M402 184C465 170 498 174 555 187"/>
-      <path class="wire" d="M237 63Q308 58 391 93M339 28Q376 51 391 93"/>
-      <path class="wire" d="M109 112Q186 109 236 175M132 169C170 164 206 166 236 175M103 224Q164 219 236 175"/>
-      <path class="wire" d="M555 187Q570 161 584 105M555 187C603 174 627 144 673 127M555 187C610 190 674 182 716 185M555 187Q608 213 658 239M555 187Q629 245 610 302"/>
-      <path class="wire support" d="M584 105Q625 93 673 127M673 127Q702 143 716 185"/>
-      <path class="wire trunk" d="M402 184Q388 235 415 278"/>
-      <path class="wire support" d="M402 184Q489 133 521 62M217 256Q309 238 415 278M80 286Q219 281 415 278M195 327Q280 351 415 278M291 303Q361 303 415 278M415 278Q426 315 422 341M422 341Q518 347 610 302"/>
+  <g id="graph" transform="translate(338 0)">
+    <g class="network-base">
+      <use href="#edge-0"/>
+      <use href="#edge-1"/>
+      <use href="#edge-2"/>
+      <use href="#edge-3"/>
+      <use href="#edge-4"/>
+      <use href="#edge-5"/>
+      <use href="#edge-6"/>
+      <use href="#edge-7"/>
+      <use href="#edge-8"/>
+      <use href="#edge-9"/>
+      <use href="#edge-10"/>
+      <use href="#edge-11"/>
+      <use href="#edge-12"/>
+      <use href="#edge-13"/>
+      <use href="#edge-14"/>
+      <use href="#edge-15"/>
+      <use href="#edge-16"/>
+      <use href="#edge-17"/>
+      <use href="#edge-18"/>
+      <use href="#edge-19"/>
+      <use href="#edge-20"/>
+      <use href="#edge-21"/>
+      <use href="#edge-22"/>
+      <use href="#edge-23"/>
+      <use href="#edge-24"/>
+      <use href="#edge-25"/>
+      <use href="#edge-26"/>
+      <use href="#edge-27"/>
+      <use href="#edge-28"/>
+      <use href="#edge-29"/>
+      <use href="#edge-30"/>
+      <use href="#edge-31"/>
+      <use href="#edge-32"/>
+      <use href="#edge-33"/>
+      <use href="#edge-34"/>
+      <use href="#edge-35"/>
+      <use href="#edge-36"/>
+      <use href="#edge-37"/>
+      <use href="#edge-38"/>
+      <use href="#edge-39"/>
+      <use href="#edge-40"/>
+      <use href="#edge-41"/>
+      <use href="#edge-42"/>
+      <use href="#edge-43"/>
+      <use href="#edge-44"/>
+      <use href="#edge-45"/>
+      <use href="#edge-46"/>
+      <use href="#edge-47"/>
+      <use href="#edge-48"/>
+      <use href="#edge-49"/>
+      <use href="#edge-50"/>
+      <use href="#edge-51"/>
+      <use href="#edge-52"/>
+      <use href="#edge-53"/>
+      <use href="#edge-54"/>
+      <use href="#edge-55"/>
+      <use href="#edge-56"/>
+      <use href="#edge-57"/>
+      <use href="#edge-58"/>
+      <use href="#edge-59"/>
+      <use href="#edge-60"/>
+      <use href="#edge-61"/>
+      <use href="#edge-62"/>
+      <use href="#edge-63"/>
+      <use href="#edge-64"/>
+      <use href="#edge-65"/>
+      <use href="#edge-66"/>
+      <use href="#edge-67"/>
+      <use href="#edge-68"/>
+      <use href="#edge-69"/>
+      <use href="#edge-70"/>
+      <use href="#edge-71"/>
+      <use href="#edge-72"/>
+      <use href="#edge-73"/>
+      <use href="#edge-74"/>
+      <use href="#edge-75"/>
+      <use href="#edge-76"/>
+      <use href="#edge-77"/>
+      <use href="#edge-78"/>
+      <use href="#edge-79"/>
+      <use href="#edge-80"/>
+      <use href="#edge-81"/>
+      <use href="#edge-82"/>
+      <use href="#edge-83"/>
+      <use href="#edge-84"/>
+      <use href="#edge-85"/>
+      <use href="#edge-86"/>
+      <use href="#edge-87"/>
+      <use href="#edge-88"/>
+      <use href="#edge-89"/>
+      <use href="#edge-90"/>
+      <use href="#edge-91"/>
+      <use href="#edge-92"/>
+      <use href="#edge-93"/>
+      <use href="#edge-94"/>
+      <use href="#edge-95"/>
+      <use href="#edge-96"/>
+      <use href="#edge-97"/>
+      <use href="#edge-98"/>
+      <use href="#edge-99"/>
+      <use href="#edge-100"/>
+      <use href="#edge-101"/>
+      <use href="#edge-102"/>
+      <use href="#edge-103"/>
+      <use href="#edge-104"/>
+      <use href="#edge-105"/>
+      <use href="#edge-106"/>
+      <use href="#edge-107"/>
+      <use href="#edge-108"/>
+      <use href="#edge-109"/>
+      <use href="#node-model"/>
+      <use href="#node-instructions"/>
+      <use href="#node-tools"/>
+      <use href="#node-memory"/>
+      <use href="#node-s01"/>
+      <use href="#node-s02"/>
+      <use href="#node-s03"/>
+      <use href="#node-s04"/>
+      <use href="#node-s05"/>
+      <use href="#node-s06"/>
+      <use href="#node-s07"/>
+      <use href="#node-s08"/>
+      <use href="#node-s09"/>
+      <use href="#node-s10"/>
+      <use href="#node-s11"/>
+      <use href="#node-s12"/>
+      <use href="#node-s13"/>
+      <use href="#node-s14"/>
+      <use href="#node-s15"/>
+      <use href="#node-s16"/>
+      <use href="#node-s17"/>
+      <use href="#node-kLoop"/>
+      <use href="#node-kMessages"/>
+      <use href="#node-kToolUse"/>
+      <use href="#node-kToolResult"/>
+      <use href="#node-kHandlers"/>
+      <use href="#node-kReadFile"/>
+      <use href="#node-kPermission"/>
+      <use href="#node-kDenyList"/>
+      <use href="#node-kAskUser"/>
+      <use href="#node-kPreTool"/>
+      <use href="#node-kPostTool"/>
+      <use href="#node-kPromptSubmit"/>
+      <use href="#node-kStop"/>
+      <use href="#node-kTodoWrite"/>
+      <use href="#node-kTodoManager"/>
+      <use href="#node-kProgress"/>
+      <use href="#node-kSubagent"/>
+      <use href="#node-kTaskTool"/>
+      <use href="#node-kSubSystem"/>
+      <use href="#node-kSkillLoader"/>
+      <use href="#node-kSkillFile"/>
+      <use href="#node-kLoadSkill"/>
+      <use href="#node-kBudget"/>
+      <use href="#node-kSnip"/>
+      <use href="#node-kMicro"/>
+      <use href="#node-kCompact"/>
+      <use href="#node-kMemoryFile"/>
+      <use href="#node-kRecall"/>
+      <use href="#node-kExtract"/>
+      <use href="#node-kConsolidate"/>
+      <use href="#node-kTasks"/>
+      <use href="#node-kBlocked"/>
+      <use href="#node-kClaimTask"/>
+      <use href="#node-kCompleteTask"/>
+      <use href="#node-kRunBackground"/>
+      <use href="#node-kBgId"/>
+      <use href="#node-kNotification"/>
+      <use href="#node-kCronJob"/>
+      <use href="#node-kPending"/>
+      <use href="#node-kAgentLock"/>
+      <use href="#node-kTeammate"/>
+      <use href="#node-kBus"/>
+      <use href="#node-kWorktree"/>
+      <use href="#node-kMcpClient"/>
+      <use href="#node-kConnectMcp"/>
+      <use href="#node-kToolPool"/>
+      <use href="#node-kRetry"/>
+      <use href="#node-kWorkflow"/>
+      <use href="#node-kJournal"/>
+      <use href="#node-kParallel"/>
+      <use href="#node-kPipeline"/>
+      <use href="#node-kGoalCommand"/>
+      <use href="#node-kGoalController"/>
+      <use href="#node-kEvaluator"/>
     </g>
-
-    <g aria-hidden="true">
-      <path class="trace prepare instructions" pathLength="1" d="M339 28Q376 51 391 93Q370 136 402 184"/>
-      <path class="trace prepare memory" pathLength="1" d="M132 169C170 164 206 166 236 175C300 180 349 184 402 184"/>
-      <path class="trace request tools" pathLength="1" d="M415 278Q388 235 402 184C465 170 498 174 555 187C603 174 627 144 673 127"/>
-      <path class="trace execute tools" pathLength="1" d="M673 127Q625 93 584 105Q570 161 555 187C610 190 674 182 716 185"/>
-      <path class="trace result memory" pathLength="1" d="M716 185Q702 143 673 127C627 144 603 174 555 187C498 174 465 170 402 184C349 184 300 180 236 175"/>
-      <path class="trace review instructions" pathLength="1" d="M402 184Q489 133 521 62"/>
-    </g>
-
-    <g id="s05" class="satellite instructions" transform="translate(237 63)">
-      <circle class="dot" r="4.5"/><text class="label" x="11" y="4"><tspan class="key mono">s05</tspan> 待办规划</text>
-    </g>
-    <g id="s07" class="satellite instructions prepare" transform="translate(339 28)">
-      <circle class="focus" r="9"/><circle class="dot" r="5.3"/><text class="label" x="12" y="4"><tspan class="key mono">s07</tspan> 技能加载</text>
-    </g>
-    <g id="s17" class="satellite instructions review" transform="translate(521 62)">
-      <circle class="focus" r="9.5"/><circle class="dot" r="5.3"/><text class="label" x="12" y="4"><tspan class="key mono">s17</tspan> 目标循环</text>
-    </g>
-
-    <g id="s08" class="satellite memory" transform="translate(109 112)">
-      <circle class="dot" r="4.4"/><text class="label" x="11" y="4"><tspan class="key mono">s08</tspan> 上下文压缩</text>
-    </g>
-    <g id="s09" class="satellite memory prepare" transform="translate(132 169)">
-      <circle class="focus" r="9"/><circle class="dot" r="5.2"/><text class="label" x="-11" y="4" text-anchor="end"><tspan class="key mono">s09</tspan> 记忆系统</text>
-    </g>
-    <g id="s10" class="satellite memory" transform="translate(103 224)">
-      <circle class="dot" r="4.7"/><text class="label" x="11" y="4"><tspan class="key mono">s10</tspan> 任务系统</text>
-    </g>
-
-    <g id="s03" class="satellite tools execute" transform="translate(584 105)">
-      <circle class="focus" r="9"/><circle class="dot" r="5.1"/><text class="label" x="11" y="4"><tspan class="key mono">s03</tspan> 权限检查</text>
-    </g>
-    <g id="s04" class="satellite tools request" transform="translate(673 127)">
-      <circle class="focus" r="9"/><circle class="dot" r="5.1"/><text class="label" x="11" y="4"><tspan class="key mono">s04</tspan> 钩子系统</text>
-    </g>
-    <g id="s02" class="satellite tools execute" transform="translate(716 185)">
-      <circle class="focus" r="9"/><circle class="dot" r="5.2"/><text class="label" x="12" y="4"><tspan class="key mono">s02</tspan> 工具调用</text>
-    </g>
-    <g id="s14" class="satellite tools" transform="translate(658 239)">
-      <circle class="dot" r="4.5"/><text class="label" x="11" y="4"><tspan class="key mono">s14</tspan> MCP 插件</text>
-    </g>
-    <g id="s16" class="satellite tools" transform="translate(610 302)">
-      <circle class="dot" r="4.5"/><text class="label" x="11" y="4"><tspan class="key mono">s16</tspan> 工作流运行时</text>
-    </g>
-
-    <g id="s06" class="satellite runtime" transform="translate(217 256)">
-      <circle class="dot" r="4.7"/><text class="label" x="11" y="4"><tspan class="key mono">s06</tspan> 子 Agent</text>
-    </g>
-    <g id="s11" class="satellite runtime" transform="translate(80 286)">
-      <circle class="dot" r="4.3"/><text class="label" x="11" y="4"><tspan class="key mono">s11</tspan> 后台任务</text>
-    </g>
-    <g id="s12" class="satellite runtime" transform="translate(195 327)">
-      <circle class="dot" r="4.3"/><text class="label" x="11" y="4"><tspan class="key mono">s12</tspan> 定时调度</text>
-    </g>
-    <g id="s13" class="satellite runtime" transform="translate(291 303)">
-      <circle class="dot" r="4.6"/><text class="label" x="11" y="4"><tspan class="key mono">s13</tspan> Agent 团队</text>
-    </g>
-    <g id="s01" class="satellite runtime request" transform="translate(415 278)">
-      <circle class="focus" r="9.5"/><circle class="dot" r="5.6"/><text class="label" x="12" y="4"><tspan class="key mono">s01</tspan> Agent 循环</text>
-    </g>
-    <g id="s15" class="satellite runtime" transform="translate(422 341)">
-      <rect x="-4" y="-4" width="8" height="8" rx="1" fill="var(--background)" stroke="var(--muted)" transform="rotate(45)"/>
-      <text class="label" x="12" y="4"><tspan class="key mono">s15</tspan> Harness 总装</text>
-    </g>
-
-    <g id="instructions" class="hub instructions" transform="translate(391 93)">
-      <circle class="hubring" r="12"/><circle class="hubdot" r="5.8"/>
-      <text class="axis" x="17" y="2">指令</text>
-      <text class="hubtext mono" x="17" y="16">INSTRUCTIONS</text>
-    </g>
-    <g id="memory" class="hub memory" transform="translate(236 175)">
-      <circle class="hubring" r="12"/><circle class="hubdot" r="5.8"/>
-      <text class="axis" x="17" y="1">记忆</text>
-      <text class="hubtext mono" x="17" y="15">MEMORY</text>
-    </g>
-    <g id="tools" class="hub tools" transform="translate(555 187)">
-      <circle class="hubring" r="12"/><circle class="hubdot" r="5.8"/>
-      <text class="axis" x="14" y="19">工具</text>
-      <text class="hubtext mono" x="14" y="32">TOOLS</text>
-    </g>
-
-    <g id="model" transform="translate(402 184)">
-      <circle r="36" fill="var(--background)" stroke="var(--structure)" stroke-dasharray="2 4"/>
-      <circle r="29.5" fill="var(--structure)" stroke="var(--muted)"/>
-      <text class="model-title" y="3" text-anchor="middle">模型</text>
-      <text class="model-caption mono" y="16" text-anchor="middle">MODEL</text>
-    </g>
-  </g>
-
-  <path class="rule" d="M354 415h791"/>
-  <g transform="translate(355 440)">
-    <g class="step prepare instructions">
-      <text class="step-number mono">01 / 05</text><text class="operation" x="59">组装输入</text><text class="event" x="128">按需载入技能与相关记忆，组装模型输入。</text>
-    </g>
-    <g class="step request tools">
-      <text class="step-number mono">02 / 05</text><text class="operation" x="59">请求工具</text><text class="event" x="128">模型发出 read_file，Agent 循环把调用交给前置钩子。</text>
-    </g>
-    <g class="step execute tools">
-      <text class="step-number mono">03 / 05</text><text class="operation" x="59">授权执行</text><text class="event" x="128">PreToolUse 检查路径权限，放行后执行读取。</text>
-    </g>
-    <g class="step result memory">
-      <text class="step-number mono">04 / 05</text><text class="operation" x="59">写回结果</text><text class="event" x="128">PostToolUse 处理结果，tool_result 写回当前对话。</text>
-    </g>
-    <g class="step review instructions">
-      <text class="step-number mono">05 / 05</text><text class="operation" x="59">验收目标</text><text class="event" x="128">独立的 Goal Loop 根据证据决定结束或继续下一轮。</text>
-    </g>
-    <text class="rest" fill="var(--muted)" font-size="11">组装输入 → 请求工具 → 授权执行 → 写回结果 → 验收目标</text>
-  </g>
-  <g transform="translate(1145 440)" text-anchor="end">
-    <text fill="var(--muted)" font-size="10.5">模型 · 能力 · 机制</text>
+    <g class="focus focus-s01" data-focus="s01"><use href="#edge-3"/><use href="#edge-15"/><use href="#edge-30"/><use href="#edge-31"/><use href="#edge-32"/><use href="#edge-33"/><use href="#node-model"/><use href="#node-s02"/><use href="#node-kLoop"/><use href="#node-kMessages"/><use href="#node-kToolUse"/><use href="#node-kToolResult"/><use href="#node-s01"/><circle class="selected" cx="509.6" cy="248.4" r="11.4"/></g>
+    <g class="focus focus-s04" data-focus="s04"><use href="#edge-9"/><use href="#edge-17"/><use href="#edge-18"/><use href="#edge-19"/><use href="#edge-21"/><use href="#edge-40"/><use href="#edge-41"/><use href="#edge-42"/><use href="#edge-43"/><use href="#node-tools"/><use href="#node-s03"/><use href="#node-s06"/><use href="#node-s17"/><use href="#node-s15"/><use href="#node-kPreTool"/><use href="#node-kPostTool"/><use href="#node-kPromptSubmit"/><use href="#node-kStop"/><use href="#node-s04"/><circle class="selected" cx="602.6" cy="125.8" r="11.8"/></g>
+    <g class="focus focus-s07" data-focus="s07"><use href="#edge-5"/><use href="#edge-52"/><use href="#edge-53"/><use href="#edge-54"/><use href="#edge-55"/><use href="#node-instructions"/><use href="#node-kSkillLoader"/><use href="#node-kSkillFile"/><use href="#node-kLoadSkill"/><use href="#node-kToolResult"/><use href="#node-s07"/><circle class="selected" cx="402.3" cy="51.6" r="11.2"/></g>
+    <g class="focus focus-s08" data-focus="s08"><use href="#edge-12"/><use href="#edge-22"/><use href="#edge-56"/><use href="#edge-57"/><use href="#edge-58"/><use href="#edge-59"/><use href="#edge-60"/><use href="#node-memory"/><use href="#node-s15"/><use href="#node-kBudget"/><use href="#node-kSnip"/><use href="#node-kMicro"/><use href="#node-kCompact"/><use href="#node-kMessages"/><use href="#node-s08"/><circle class="selected" cx="142.5" cy="234.9" r="11.6"/></g>
+    <g class="focus focus-s13" data-focus="s13"><use href="#edge-20"/><use href="#edge-27"/><use href="#edge-77"/><use href="#edge-78"/><use href="#edge-79"/><use href="#edge-80"/><use href="#node-s10"/><use href="#node-s15"/><use href="#node-kTeammate"/><use href="#node-kBus"/><use href="#node-kWorktree"/><use href="#node-kClaimTask"/><use href="#node-s13"/><circle class="selected" cx="124.4" cy="443.4" r="11.4"/></g>
+    <g class="focus focus-s15" data-focus="s15"><use href="#edge-21"/><use href="#edge-22"/><use href="#edge-23"/><use href="#edge-24"/><use href="#edge-25"/><use href="#edge-26"/><use href="#edge-27"/><use href="#edge-28"/><use href="#edge-29"/><use href="#edge-84"/><use href="#edge-85"/><use href="#edge-86"/><use href="#edge-87"/><use href="#edge-88"/><use href="#edge-89"/><use href="#edge-90"/><use href="#edge-91"/><use href="#edge-92"/><use href="#node-s04"/><use href="#node-s08"/><use href="#node-s09"/><use href="#node-s10"/><use href="#node-s11"/><use href="#node-s12"/><use href="#node-s13"/><use href="#node-s14"/><use href="#node-s16"/><use href="#node-kLoop"/><use href="#node-kMessages"/><use href="#node-kToolPool"/><use href="#node-kCompact"/><use href="#node-kRetry"/><use href="#node-kRecall"/><use href="#node-kPreTool"/><use href="#node-kTodoWrite"/><use href="#node-kTaskTool"/><use href="#node-s15"/><circle class="selected" cx="455.7" cy="348.7" r="12.8"/></g>
+    <g class="focus focus-s17" data-focus="s17"><use href="#edge-19"/><use href="#edge-98"/><use href="#edge-99"/><use href="#edge-100"/><use href="#edge-101"/><use href="#edge-102"/><use href="#node-s04"/><use href="#node-kGoalCommand"/><use href="#node-kStop"/><use href="#node-kGoalController"/><use href="#node-kEvaluator"/><use href="#node-kMessages"/><use href="#node-s17"/><circle class="selected" cx="527.3" cy="57.3" r="11.4"/></g>
+    <path class="cursor" d="M0 0L0 14L3.8 10.4L6.5 15.7L8.8 14.5L6.2 9.3L12.1 9.3Z"/>
   </g>
 </svg>
